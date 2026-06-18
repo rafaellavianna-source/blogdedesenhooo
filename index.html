@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Meu Blog de Desenho</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fdf6f0;
+            margin: 0;
+            color: #333;
+        }
+
+        header {
+            background-color: #ffb6b9;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            width: 80%;
+            margin: 20px auto;
+        }
+
+        .post {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .post img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* BOTÕES */
+        .like-container {
+            margin-top: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 8px 12px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-right: 10px;
+            color: white;
+        }
+
+        #likeBtn {
+            background-color: black;
+        }
+
+        #deslikeBtn {
+            background-color: #444;
+        }
+
+        #likeBtn.ativo {
+            background-color: red;
+        }
+
+        #deslikeBtn.ativo {
+            background-color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Meu Mundo de Desenhos 🎨</h1>
+    <p>Onde ideias viram arte</p>
+</header>
+
+<div class="container">
+
+    <div class="post">
+        <h2>Meu primeiro desenho</h2>
+
+        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f" alt="desenho">
+
+        <p>
+            Esse desenho representa o começo da minha jornada na arte.
+            Ainda estou aprendendo, mas cada traço carrega um pouco de mim.
+        </p>
+
+        <div class="like-container">
+            <button onclick="like()" id="likeBtn">🤍 Curtir</button>
+            <button onclick="deslike()" id="deslikeBtn">🖤 Descurtir</button>
+
+            <p id="contadorLike">0 curtidas</p>
+            <p id="contadorDeslike">0 descurtidas</p>
+
+            <!-- MENSAGEM -->
+            <p id="mensagem" style="display:none; margin-top:10px; font-weight:bold;"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer style="text-align:center; padding:10px; color:#777;">
+    <p>© 2026 - Blog de Desenho</p>
+</footer>
+
+<script>
+let likes = 0;
+let deslikes = 0;
+let estado = null;
+
+function mostrarMensagem(texto, cor) {
+    let msg = document.getElementById("mensagem");
+    msg.innerText = texto;
+    msg.style.color = cor;
+    msg.style.display = "block";
+
+    setTimeout(() => {
+        msg.style.display = "none";
+    }, 2000);
+}
+
+function like() {
+    if (estado === "like") {
+        mostrarMensagem("Você já curtiu isso ❤️", "red");
+        return;
+    }
+
+    if (estado === "deslike") {
+        deslikes--;
+    }
+
+    likes++;
+    estado = "like";
+
+    mostrarMensagem("Você curtiu isso ❤️", "red");
+    atualizar();
+}
+
+function deslike() {
+    if (estado === "deslike") {
+        mostrarMensagem("Você já descurtiu isso 💔", "blue");
+        return;
+    }
+
+    if (estado === "like") {
+        likes--;
+    }
+
+    deslikes++;
+    estado = "deslike";
+
+    mostrarMensagem("Você descurtiu isso 💔", "blue");
+    atualizar();
+}
+
+function atualizar() {
+    document.getElementById("contadorLike").innerText = likes + " curtidas";
+    document.getElementById("contadorDeslike").innerText = deslikes + " descurtidas";
+
+    let likeBtn = document.getElementById("likeBtn");
+    let deslikeBtn = document.getElementById("deslikeBtn");
+
+    likeBtn.classList.remove("ativo");
+    deslikeBtn.classList.remove("ativo");
+
+    if (estado === "like") {
+        likeBtn.classList.add("ativo");
+        likeBtn.innerText = "❤️ Curtido";
+        deslikeBtn.innerText = "🖤 Descurtir";
+    } else if (estado === "deslike") {
+        deslikeBtn.classList.add("ativo");
+        deslikeBtn.innerText = "💔 Descurtido";
+        likeBtn.innerText = "🤍 Curtir";
+    }
+}
+</script>
+
+</body>
+</html>
